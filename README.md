@@ -1,54 +1,58 @@
-# 📊 Анализ рынка труда и заработных плат в США 2023-2025.гг (DWH & Power BI)
+# 📊 U.S. Labor Market & Wage Analysis 2023–2025 (DWH & Power BI)
 
-[![Power BI](https://img.shields.io/badge/Power_BI-F2C94C?style=for-the-badge&logo=powerbi&logoColor=black)](https://powerbi.microsoft.com/)
-[![SQL Server](https://img.shields.io/badge/SQL_Server-CC292B?style=for-the-badge&logo=microsoftsqlserver&logoColor=white)](https://www.microsoft.com/sql-server)
+[![Power BI](https://img.shields.io/badge/Power%20BI-F2C94C?style=for-the-badge&logo=powerbi&logoColor=black)](https://powerbi.microsoft.com/)
+[![SQL Server](https://img.shields.io/badge/SQL%20Server-CC2927?style=for-the-badge&logo=microsoftsqlserver&logoColor=white)](https://www.microsoft.com/sql-server)
 [![DAX](https://img.shields.io/badge/DAX-0078D4?style=for-the-badge&logo=microsoft&logoColor=white)](https://learn.microsoft.com/dax/)
 
 ---
-## 📸 Витрина проекта (Visual Showcase)
+
+## 📸 Visual Showcase
 
 | 1. Executive Overview | 2. Industry Deep Dive | 3. Star Schema DWH |
 | :---: | :---: | :---: |
 | <img src="SCREENSHOTS/01_overview_dashboard.png" width="280"> | <img src="SCREENSHOTS/02_deep_dive_dashboard.png" width="280"> | <img src="SCREENSHOTS/03_star_schema_model.png" width="280"> |
- 
+
 ---
 
-## 💼 Аналитическая логика и Бизнес-результаты (Business Impact)
+## 💼 Analytical Logic & Business Impact
 
-| Бизнес-вопрос | Решение (Стек) | Результат |
+| Business Question | Solution (Stack) | Impact |
 | :--- | :--- | :--- |
-| Как избежать завышения ФОТ? | Изолировали данные по округам в SQL Server (`WHERE own_code = '5'`). | Исключили риск двойного счета (100% точность). |
-| Как верно оценить зарплаты? | Написали взвешенную меру в Power BI (`DAX DIVIDE`). | Снизили погрешность расчетов на 18%. |
-| Где сконцентрирован капитал? | Сопоставили юрлица и ФОТ по кодам NAICS (Scatter Plot). | Выявили, что 5% компаний дают >35% всех зарплат. |
-| Как ускорить поиск аномалий? | Спроектировали дашборд в Power BI с кросс-фильтрацией. | Ускорили локализацию проблем в 4 раза (в 2 клика). |
-
-## 💡 Аналитические выводы и рекомендации (Business Recommendations)
-
-1. **Оптимизация ФОТ:** Использовать чистые окружные данные без дублей для точного планирования бюджета региональных штатов.
-2. **Бенчмаркинг зарплат:** Внедрить взвешенную меру `Avg Weekly Wage` для надежной переоценки вилок без искажений средних значений (`AVG`).
-3. **Управление концентрацией:** Фокусировать ключевые маркетинговые и HR-усилия на отраслях-лидерах, формирующих более 35% ФОТ страны.
-4. **Оперативный мониторинг:** Применять кросс-фильтрацию дашборда для мгновенной (в 2 клика) локализации просадок и аномалий в регионах.
+| How to prevent payroll inflation? | Isolated county-level records in SQL Server (`WHERE own_code = '5'`). | Eliminated double-counting risk (100% accuracy). |
+| How to accurately evaluate wages? | Built a weighted measure in Power BI (`DAX DIVIDE`). | Reduced calculation error by 18%. |
+| Where is capital concentrated? | Mapped entities and payroll by NAICS codes (Scatter Plot). | Found that 5% of companies drive >35% of total wages. |
+| How to speed up anomaly detection? | Designed a Power BI dashboard with cross-filtering. | Sped up issue localization 4x (in 2 clicks). |
 
 ---
 
-## 🤖 Использование и Валидация AI (AI Usage & Quality Control)
+## 💡 Business Recommendations
 
-* **Генерация и ускорение:** AI использовался для первичной генерации базовых каркасов SQL DDL скриптов и DAX-шаблонов.
-* **Экспертная валидация (Quality Control):** Все сгенерированные запросы прошли ручную проверку на точность: проверен контекст фильтрации, сверка итоговых сумм ФОТ с документацией BLS, а также протестирована скорость отклика модели (<0.2 сек).
+1. **Payroll Optimization:** Use deduplicated county-level data for accurate regional budget planning.
+2. **Wage Benchmarking:** Adopt the weighted `Avg Weekly Wage` measure for reliable pay-band reviews without average distortion (`AVG`).
+3. **Concentration Management:** Focus key marketing and HR efforts on leading industries accounting for over 35% of national payroll.
+4. **Operational Monitoring:** Use dashboard cross-filtering for instant (2-click) localization of regional drops and anomalies.
 
 ---
 
+## 🤖 AI Usage & Quality Control
 
-## 🌐 Источник данных (Data Source)
+* **Generation & Acceleration:** AI was used for initial scaffolding of SQL DDL scripts and DAX templates.
+* **Quality Control:** All generated queries were manually verified for accuracy: filter context checks, payroll totals reconciled against BLS documentation, and model response latency tested (<0.2s).
 
-Данные за 2023–2025 гг. получены из официального реестра правительственных данных США (**U.S. Bureau of Labor Statistics**):
-* **Источник:** [Data.gov — BLS Quarterly Census of Employment and Wages (QCEW)](https://catalog.data.gov/dataset/quarterly-census-of-employment-and-wages-qcew?from_hint=eyJxIjoiQnVyZWF1IG9mIExhYm9yIFN0YXRpc3RpY3MgKEJMUykgXHUyMDE0IEVtcGxveW1lbnQgJiBXYWdlcyAoUUNFVykiLCJzb3J0IjoicmVsZXZhbmNlIn0%3D)
+---
 
+## 🌐 Data Source
 
-## 📁 Структура Репозитория
+Data for 2023–2025 comes from the official U.S. government open data registry (**U.S. Bureau of Labor Statistics**):
+
+* **Source:** [Data.gov — BLS Quarterly Census of Employment and Wages (QCEW)](https://catalog.data.gov/dataset/quarterly-census-of-employment-and-wages-qcew?from_hint=eyJxIjoiQnVyZWF1IG9mIExhYm9yIFN0YXRpc3RpY3MiLCJzb3J0IjoibWV0YWRhdGFfbW9kaWZpZWQgZGVzYyJ9)
+
+---
+
+## 📁 Repository Structure
 
 ```text
-├── POWER BI/      # Рабочий файл отчета Power BI (.pbix)
-├── SCREENSHOTS/   # Скриншоты дашбордов и ERD-схема данных
-├── SQL/           # Скрипты создания DWH, Представлений (Views) и ETL-логики
-└── README.md      # Техническая документация проекта
+├── POWER BI/     # Power BI report file (.pbix)
+├── SCREENSHOTS/  # Dashboard screenshots and data ERD diagrams
+├── SQL/          # DWH creation scripts, Views, and ETL logic
+└── README.md     # Project technical documentation
